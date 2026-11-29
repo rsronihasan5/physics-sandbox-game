@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tinkerfall: Gravity Workshop — a physics sandbox</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+  <header id="topbar">
+    <div class="brand">
+      <span class="brand-mark">⚙️</span>
+      <div>
+        <h1>TINKERFALL</h1>
+        <p class="subtitle">Gravity Workshop — build it, break it, launch it</p>
+      </div>
+    </div>
+    <div class="hud">
+      <span id="level-name">Free Play — Open Workshop</span>
+      <span id="score">Score 0 · ★ 0/9</span>
+      <span id="budget">Budget: unlimited</span>
+    </div>
+  </header>
+
+  <div id="goalbar">
+    <span id="level-goal">Sandbox: build, swing, collapse.</span>
+    <span class="hint">Click a tool, click the workshop to place · drag bodies to move · right-drag to rotate · R rotates the ghost · G flips gravity · W wind · Space pause · Ctrl+Z undo</span>
+  </div>
+
+  <nav id="levels" aria-label="Levels"></nav>
+  <div id="toolbar" aria-label="Build tools"></div>
+
+  <div id="stage">
+    <canvas id="game" width="1280" height="720"></canvas>
+    <div id="win-banner" style="display:none"></div>
+    <div id="log" aria-live="polite"></div>
+  </div>
+
+  <footer id="controls">
+    <button id="btn-gravity">Gravity: DOWN ↓</button>
+    <button id="btn-wind">Wind: calm</button>
+    <button id="btn-pause">⏸ Pause</button>
+    <button id="btn-undo">↩ Undo</button>
+    <button id="btn-reset">↺ Reset level</button>
+    <button id="btn-demo">▶ Watch a demo</button>
+    <button id="btn-sound">🔊 Sound on</button>
+    <span class="credit">Tinkerfall — an original physics sandbox. No network, no tracking, just gravity.</span>
+  </footer>
+</div>
+<script type="module">
+import { Game } from './main.js';
+window.__tinkerfall = new Game();
+</script>
+</body>
+</html>
